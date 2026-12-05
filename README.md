@@ -78,10 +78,10 @@ filter is applied. Only the 18 autosomes are released.
 ## Base quality score recalibration
 
 BQSR is not applied. Variants are called with GATK HaplotypeCaller, which reassembles reads locally
-and models base qualities in its pair-HMM. Benchmarks against a known truth set found that BQSR
-reduced the SNP sensitivity of HaplotypeCaller without improving precision (Tian et al. 2016,
-BMC Bioinformatics 17:403, doi:10.1186/s12859-016-1279-z), and that pre-processing including BQSR
-had only a modest effect on variant calls (Warden et al. 2014, PeerJ 2:e600, doi:10.7717/peerj.600). BQSR also needs a known-sites VCF, which is not available for these breeds.
+and models base qualities in its pair-HMM. In a benchmark of post-alignment processing, BQSR generally
+reduced the sensitivity of SNP calling (Tian et al. 2016, BMC Bioinformatics 17:403,
+doi:10.1186/s12859-016-1279-z), and pre-processing including BQSR had only a modest effect on variant
+calls (Warden et al. 2014, PeerJ 2:e600, doi:10.7717/peerj.600). BQSR also needs a known-sites VCF, which is not available for these breeds.
 
 ## Citation
 
