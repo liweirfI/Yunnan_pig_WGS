@@ -21,7 +21,7 @@ read_samples | while IFS=$'\t' read -r sample fq_dir r1 r2 breed; do
             echo "$out" >> "$chunk_dir/list.txt"
             [[ -s $out ]] && continue
             "$GATK" --java-options "-Xmx10G" HaplotypeCaller \
-                -R "$REF" -I "$D_CLEANBAM/${sample}.analysis_ready.bam" \
+                -R "$REF" -I "$D_CLEANBAM/${sample}.dedup.bam" \
                 -L "${chr}:${start}-${end}" \
                 --read-filter GoodCigarReadFilter \
                 --native-pair-hmm-threads 8 --sample-ploidy 2 \

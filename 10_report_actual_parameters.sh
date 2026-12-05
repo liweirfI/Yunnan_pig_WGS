@@ -5,7 +5,7 @@
 #   fastp   -> "command" field of each JSON report
 #   BWA-MEM2 / samtools / sambamba -> @PG lines in the BAM header
 #   GATK    -> GATKCommandLine header lines in the GVCF and the raw VCF
-#   VCFtools / ANNOVAR -> the log files they write next to their output
+#   BCFtools / ANNOVAR -> header lines and log files next to their output
 source "$(dirname "$0")/00_config.sh"
 # This script only interrogates files that already exist.  A missing tool, an absent header
 # line, or the SIGPIPE from "... | head -1" must not abort it, so strict mode is dropped here.
@@ -37,18 +37,18 @@ PY
 echo "fastp binary installed now: $("$FASTP" --version 2>&1)" >> "$REPORT"
 
 section "BAM @PG (first sample)"
-first_bam=$(ls "$D_CLEANBAM"/*.analysis_ready.bam 2>/dev/null | head -1)
+first_bam=$(ls "$D_CLEANBAM"/*.dedup.bam 2>/dev/null | head -1)
 [[ -n $first_bam ]] && "$SAMTOOLS" view -H "$first_bam" | grep '^@PG' >> "$REPORT"
 
 section "GATK HaplotypeCaller"
 first_gvcf=$(ls "$D_GVCF"/*.g.vcf.gz 2>/dev/null | head -1)
 [[ -n $first_gvcf ]] && "$BCFTOOLS" view -h "$first_gvcf" | grep -m1 'GATKCommandLine' >> "$REPORT"
 
-section "GATK GenotypeGVCFs / VariantFiltration"
+section "GATK GenotypeGVCFs / hard filters (BCFtools)"
 [[ -s $D_VCF/yunnan234_raw.vcf.gz ]] && \
     "$BCFTOOLS" view -h "$D_VCF/yunnan234_raw.vcf.gz" | grep 'GATKCommandLine' >> "$REPORT"
-[[ -s $D_FILTER/yunnan234_SNP.vcf.gz ]] && \
-    "$BCFTOOLS" view -h "$D_FILTER/yunnan234_SNP.vcf.gz" | grep -E 'FILTER=<ID=|GATKCommandLine' >> "$REPORT"
+[[ -s $D_FILTER/yunnan234.all.vcf.gz ]] && \
+    "$BCFTOOLS" view -h "$D_FILTER/yunnan234.all.vcf.gz" | grep -E 'FILTER=<ID=|bcftools_filterCommand' >> "$REPORT"
 
 section "software versions of the binaries installed now (not necessarily those used above)"
 {
@@ -57,7 +57,7 @@ section "software versions of the binaries installed now (not necessarily those 
     "$SAMBAMBA" --version 2>&1 | head -2
     "$GATK" --version 2>&1 | grep -i 'Genome Analysis Toolkit' | head -1
     "$BCFTOOLS" --version | head -1
-    "$VCFTOOLS" --version 2>&1 | head -1
+    "$PLINK2" --version 2>&1 | head -1
     "$FASTQC" --version 2>&1 | head -1
 } >> "$REPORT"
 

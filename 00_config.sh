@@ -12,20 +12,18 @@ CHRLIST=${CHRLIST:-$(dirname "${BASH_SOURCE[0]}")/example/chr_length.tsv} # chr<
 
 # ---------------- reference (Sscrofa11.1, GCF_000003025.6) ----------------
 REF=${REF:-/disk192/users_dir/liw/reference_genomes_dir/pig/Sscrofa11.1.fa}
-GTF=${GTF:-/disk192/users_dir/liw/reference_genomes_dir/pig/Sus_scrofa.Sscrofa11.1.104.gtf}
-# Known-sites VCF for BQSR. Empty string = BQSR is skipped (see README, note 2).
-KNOWN_SITES=${KNOWN_SITES:-}
+GTF=${GTF:-/disk192/users_dir/liw/reference_genomes_dir/pig/1_2_Sscrofa11.1.116/Sus_scrofa.Sscrofa11.1.116.gtf.gz}   # Ensembl release 116
 
 # ---------------- tools (fill in absolute paths on your cluster) ----------------
-FASTP=${FASTP:-fastp}                 # v0.23.4
+FASTP=${FASTP:-fastp}                 # v1.0.1
 FASTQC=${FASTQC:-fastqc}              # v0.12.1
 BWA_MEM2=${BWA_MEM2:-bwa-mem2}        # v2.2.1
 SAMTOOLS=${SAMTOOLS:-samtools}        # v1.17
 SAMBAMBA=${SAMBAMBA:-sambamba}        # v1.0.1
 MOSDEPTH=${MOSDEPTH:-mosdepth}        # v0.3.6
-GATK=${GATK:-gatk}                    # v4.4.0.0
-BCFTOOLS=${BCFTOOLS:-bcftools}        # v1.17
-VCFTOOLS=${VCFTOOLS:-vcftools}        # v0.1.16
+GATK=${GATK:-gatk}                    # v4.6.2.0
+BCFTOOLS=${BCFTOOLS:-bcftools}        # v1.22 (plugins fill-tags and setGT; set BCFTOOLS_PLUGINS)
+PLINK2=${PLINK2:-plink2}              # v2.0.0-a.6.34
 TABLE_ANNOVAR=${TABLE_ANNOVAR:-/opt/annovar/table_annovar.pl}       # v2019Oct24
 ANNOVAR_GTF2GP=${ANNOVAR_GTF2GP:-/opt/annovar/gtfToGenePred}
 PYTHON=${PYTHON:-python3}
@@ -40,8 +38,9 @@ TMP_DIR=${TMP_DIR:-$WORK/tmp}
 # ---------------- variant filtering (Methods: Variant Filtration) ----------------
 SNP_FILTER=${SNP_FILTER:-"QD < 2.0 || FS > 60.0 || MQ < 40.0 || MQRankSum < -12.5 || ReadPosRankSum < -8.0 || SOR > 3.0"}
 INDEL_FILTER=${INDEL_FILTER:-"QD < 2.0 || FS > 200.0 || ReadPosRankSum < -20.0 || SOR > 10.0"}
-MAF=${MAF:-0.01}          # minor allele frequency threshold
-MAX_MISS=${MAX_MISS:-0.1} # max genotype missing rate (vcftools --max-missing 0.9)
+MAX_MISS=${MAX_MISS:-0.1} # max genotype missing rate of the release set; no allele-frequency filter
+# Samples written to the released VCFs (one per line). Empty = every sample of the sample sheet.
+KEEP_SAMPLES=${KEEP_SAMPLES:-}
 
 # ---------------- derived directories ----------------
 D_FASTP=$WORK/1_fastp_dir

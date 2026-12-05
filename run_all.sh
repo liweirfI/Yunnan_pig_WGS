@@ -8,11 +8,11 @@ cd "$(dirname "$0")"
 
 STEPS=(01_fastp_fastqc.sh
        02_mapping_bwa_mem2.sh
-       03_markdup_bqsr.sh
+       03_markdup.sh
        04_bam_qc_depth.sh
        05_haplotypecaller_gvcf.sh
        06_combine_genotype.sh
-       07_hardfilter_vcftools.sh
+       07_filter_release.sh
        08_annovar_annotate.sh
        09_variant_stats.sh
        10_report_actual_parameters.sh)

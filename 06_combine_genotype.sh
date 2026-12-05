@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# 06_combine_genotype.sh -- CombineGVCFs across the 234 samples, then joint genotyping.
+# 06_combine_genotype.sh -- CombineGVCFs across the samples of the sample sheet, then joint genotyping.
 # Methods: "Post-alignment Processing and Variant Calling".
-# Both steps run per chromosome; GenotypeGVCFs output is concatenated into the raw cohort VCF
-# (~62,228,159 raw variants).
+# Both steps run per chromosome; GenotypeGVCFs output is concatenated into the raw cohort VCF.
+# Step 07 writes the samples of KEEP_SAMPLES (default: all) to the released files.
 source "$(dirname "$0")/00_config.sh"
 
 gvcf_args=()

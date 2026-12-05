@@ -4,7 +4,7 @@
 source "$(dirname "$0")/00_config.sh"
 
 # The deposited dataset was filtered with fastp's defaults: only -w (worker threads) and
-# -z (gzip level) were passed.  For v0.23.4 the defaults in force are:
+# -z (gzip level) were passed.  For v1.0.1 the defaults in force are:
 #   adapters trimmed by per-pair overlap analysis (paired-end reads need no adapter list)
 #   -q 15 -u 40   discard a read when >40% of its bases have Phred quality below 15
 #   -n 5          discard a read containing more than 5 ambiguous (N) bases
@@ -16,7 +16,7 @@ read_samples | while IFS=$'\t' read -r sample fq_dir r1 r2 breed; do
     out1=$D_FASTP/${sample}_qc.R1.fq.gz
     out2=$D_FASTP/${sample}_qc.R2.fq.gz
     [[ -s $out2 ]] && continue
-    "$FASTP" -w 7 -z 7 $FASTP_OPTS \
+    "$FASTP" -w 6 -z 7 $FASTP_OPTS \
         -i "$fq_dir/${sample}${r1}" -I "$fq_dir/${sample}${r2}" \
         -o "$out1" -O "$out2" \
         -j "$D_FASTP/${sample}.json" -h "$D_FASTP/${sample}.html"
